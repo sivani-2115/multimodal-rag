@@ -3,6 +3,7 @@ import sys
 import ollama
 
 from retrieve import search
+from store import collection
 
 NOT_FOUND = "Not found in the documents."
 
@@ -28,8 +29,34 @@ def answer(question):
         model="llama3.2:3b",
         messages=[{"role": "user", "content": prompt}],
         options={"temperature": 0},
+        keep_alive="30m",
     )
     return reply["message"]["content"], hits
+
+
+def summarize(source, max_chunks=10):
+    got = collection.get(where={"source": source})
+    pairs = sorted(
+        zip(got["ids"], got["documents"]),
+        key=lambda p: int(p[0].rsplit("-", 1)[1]),
+    )
+    texts = [doc for _, doc in pairs]
+    if not texts:
+        return "No text found for this file."
+    step = max(1, len(texts) // max_chunks)
+    picked = texts[::step][:max_chunks]
+    prompt = (
+        "Summarize the text below in 5 short bullet points. "
+        "Use only the text. Do not add outside knowledge.\n\n"
+        + "\n\n".join(picked)
+    )
+    reply = ollama.chat(
+        model="llama3.2:3b",
+        messages=[{"role": "user", "content": prompt}],
+        options={"temperature": 0},
+        keep_alive="30m",
+    )
+    return reply["message"]["content"]
 
 
 if __name__ == "__main__":
