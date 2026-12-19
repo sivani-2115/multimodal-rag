@@ -31,7 +31,10 @@ def answer(question):
         options={"temperature": 0},
         keep_alive="30m",
     )
-    return reply["message"]["content"], hits
+    content = reply["message"]["content"]
+    if NOT_FOUND.lower() in content.lower():
+        return NOT_FOUND, []
+    return content, hits
 
 
 def summarize(source, max_chunks=10):

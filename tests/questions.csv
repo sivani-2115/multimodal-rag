@@ -3,7 +3,20 @@ What is a primary key?,notes.pdf,11,null
 What is a foreign key?,notes.pdf,11,point
 What does first normal form require?,notes.pdf,20,atomic
 What does pytesseract do?,test.png,1,call
-Tell me about Formula 1 racing,,0,
 What is a super key?,notes.pdf,11,uniquely
+What is a candidate key?,notes.pdf,11,minimal
+Can a primary key contain null values?,notes.pdf,11,null
+How many primary keys can one table have?,notes.pdf,11,one
+Which column is the foreign key in the EMPLOYEE table example?,notes.pdf,12,Department_Id
+What is a composite key?,notes.pdf,12,unique
+Can a unique key have more than one field?,notes.pdf,12,yes
+What is partial dependency?,notes.pdf,19,subset
+What must match in the final write condition?,notes.pdf,30,match
+What does Pillow do?,test.png,1,images
+Tell me about Formula 1 racing,,0,
 Who won the cricket world cup?,,0,
 What is the tallest mountain in the world?,,0,
+What is the capital of France?,,0,
+How do I bake a chocolate cake?,,0,
+Who is the prime minister of Japan?,,0,
+What is Final Write?,notes.pdf,30,match

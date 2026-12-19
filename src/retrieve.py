@@ -1,9 +1,7 @@
 import sys
 
 from store import collection, model
-
-MAX_DISTANCE = 0.65
-
+MAX_DISTANCE = 0.70
 
 def search(question, k=3):
     query_vector = model.encode([question]).tolist()
